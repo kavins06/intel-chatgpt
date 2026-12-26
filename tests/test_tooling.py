@@ -15,6 +15,7 @@ SCRIPTS=ROOT/'skills/intel/scripts'
 sys.path.insert(0,str(ROOT/'scripts'))
 from package import build
 from distribution import package_paths
+from validate import validate
 
 
 def run(script,*args):
@@ -81,6 +82,16 @@ class SourceBoundaryTests(unittest.TestCase):
             source=marketplace['plugins'][0]['source']['path']
             self.assertIn('intel/'+str(Path(source)/'plugin.json'),archive.namelist())
             self.assertIsNone(archive.testzip())
+
+    def test_claude_and_chatgpt_manifests_cannot_drift(self):
+        for relative in package_paths():
+            target=self.directory/relative;target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes((ROOT/relative).read_bytes())
+        self.assertEqual(validate(self.directory),[])
+        path=self.directory/'.claude-plugin/plugin.json'
+        manifest=json.loads(path.read_text());manifest['version']='0.0.1'
+        path.write_text(json.dumps(manifest))
+        self.assertIn('Claude manifest differs from plugin.json: version',validate(self.directory))
 
 
 class EvidenceTests(unittest.TestCase):

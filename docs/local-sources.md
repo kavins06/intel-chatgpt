@@ -35,7 +35,7 @@ python3 skills/intel/scripts/source_library.py \
   read U01 --pages 1-3
 ```
 
-Alternatively, set the `INTEL_SOURCE_DIR` environment variable in your own environment. The source reader and importer both honor it. If a host materializes plugins in a read-only directory, use a writable external directory.
+Alternatively, set the `INTEL_SOURCE_DIR` environment variable in your own environment. The source reader and importer both honor it. If a host materializes plugins in a read-only directory, use a writable external directory. Always use an external directory with an installed plugin: hosts such as Claude Code keep each plugin version in its own cache folder, so an index stored inside the plugin does not carry over to the next version.
 
 `list` distinguishes bibliography references from locally indexed documents. `search` reports which sources were unavailable and how many it actually searched. An absent document is not a negative search result. Search matches all supplied words lexically; use synonyms when appropriate. Scores indicate retrieval relevance, not source credibility.
 

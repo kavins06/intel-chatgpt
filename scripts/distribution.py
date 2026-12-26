@@ -3,12 +3,12 @@ from pathlib import Path
 
 SKILLS=('intel','intel-research','intel-diagnose','intel-compete','intel-stakeholders','intel-foresight','intel-innovate','intel-risk','intel-red-team','intel-brief')
 REFERENCES=('case-lessons.md','evidence-standards.md','method-map.md','method-notes.md','source-catalog.md','source-index.json','templates.md')
-ROOT_FILES=('plugin.json','README.md','LICENSE','SOURCE_NOTICE.md','.gitignore','.gitattributes','.agents/plugins/marketplace.json')
+ROOT_FILES=('plugin.json','README.md','LICENSE','SOURCE_NOTICE.md','.gitignore','.gitattributes','.agents/plugins/marketplace.json','.claude-plugin/plugin.json','.claude-plugin/marketplace.json')
 ASSETS=('assets/intel-logo.jpg',)
 TOOLING=('scripts/distribution.py','scripts/validate.py','scripts/package.py','tests/test_tooling.py')
 DOCS=('docs/local-sources.md','docs/examples.md')
 RUNTIME=('check_evidence.py','source_library.py','import_source.py')
-PUBLIC_EXTRAS=('.github/workflows/validate.yml','downloads/intel-1.1.0.zip')
+PUBLIC_EXTRAS=('.github/workflows/validate.yml','downloads/intel-1.1.0.zip','downloads/intel-1.2.0.zip')
 
 
 def package_paths():
