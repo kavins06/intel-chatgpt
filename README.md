@@ -4,7 +4,7 @@
 
 **Research deeply. Challenge assumptions. Decide clearly.**
 
-intel is an open-source intelligence plugin that helps an AI agent investigate complex questions and turn evidence into practical decisions. It combines ten skills for research, diagnosis, competitive strategy, stakeholder analysis, foresight, innovation, risk, critical review, and clear communication.
+intel is an open-source intelligence plugin for ChatGPT and Claude that helps an AI agent investigate complex questions and turn evidence into practical decisions. It combines ten skills for research, diagnosis, competitive strategy, stakeholder analysis, foresight, innovation, risk, critical review, and clear communication.
 
 Start with a question, a decision, or a set of documents. The coordinator selects the relevant skills, guides the investigation, and brings the findings together.
 
@@ -95,7 +95,27 @@ The public package includes original workflow instructions, methodological notes
 
 ## Install from GitHub
 
-This repository is a marketplace containing the intel plugin. Choose the installation route supported by your host.
+This repository is both a ChatGPT/Codex marketplace and a Claude marketplace. Both install the same ten skills. Choose the route for your host.
+
+### Claude Code
+
+```
+/plugin marketplace add kavins06/intel-chatgpt
+```
+
+```
+/plugin install intel@kavins06
+```
+
+Start a new session or run `/reload-plugins`. Claude selects the relevant skill from your request, or you can call one directly: `/intel:intel` for the coordinator, `/intel:intel-red-team` for a specialist. Fetch later updates from a terminal:
+
+```bash
+claude plugin marketplace update kavins06 && claude plugin update intel@kavins06
+```
+
+### Claude app and Cowork
+
+Open **Customize → Plugins → Add → Add marketplace**, enter `kavins06/intel-chatgpt`, and install **intel**. Team and Enterprise owners can add it for their organization from **Organization settings → Plugins & skills → Add → Sync from GitHub**.
 
 ### ChatGPT workspace
 
@@ -109,7 +129,7 @@ A workspace admin can use **Admin → Plugins → Add → Import marketplace**:
 
 Authorize GitHub access, review the import, and configure who can install intel. New marketplace connections check for updates daily. Use **Admin → Plugins → Marketplaces → intel → Sync now** for an immediate refresh.
 
-### Desktop / Codex
+### ChatGPT desktop / Codex
 
 With a Codex CLI that supports plugin marketplaces:
 
@@ -125,9 +145,9 @@ codex plugin marketplace upgrade intel-chatgpt
 
 The marketplace identifier is `intel-chatgpt`; its display name is `intel`. Availability varies by host and account.
 
-### ZIP import
+### ChatGPT ZIP import
 
-[Download intel v1.2.0](https://github.com/kavins06/intel-chatgpt/raw/refs/heads/main/downloads/intel-1.2.0.zip), attach it in a ChatGPT account with Plugin Creator available, and ask:
+[Download intel v1.3.0](https://github.com/kavins06/intel-chatgpt/raw/refs/heads/main/downloads/intel-1.3.0.zip), attach it in a ChatGPT account with Plugin Creator available, and ask:
 
 > Create a plugin from this intel archive.
 
@@ -139,18 +159,25 @@ The root `plugin.json` follows Agent Plugins 1.0. Compatible agents can load the
 
 The instruction workflows need no Python packages or API keys supplied by intel. Optional document utilities require Python 3.10+; PDF indexing uses `pypdf`.
 
-Official setup references: [Workspace import and sync](https://learn.chatgpt.com/docs/enterprise/plugin-management) · [Marketplace packaging and desktop setup](https://developers.openai.com/plugins/build/plugins).
+Official setup references: [Workspace import and sync](https://learn.chatgpt.com/docs/enterprise/plugin-management) · [Marketplace packaging and desktop setup](https://developers.openai.com/plugins/build/plugins) · [Claude plugins](https://claude.com/docs/plugins/overview).
 
 ## Develop and contribute
 
-Workflow instructions live in `skills/<name>/SKILL.md`; shared methods and templates live in `skills/intel/references/`. Presentation metadata is in `plugin.json`, and the marketplace entry is in `.agents/plugins/marketplace.json`.
+Workflow instructions live in `skills/<name>/SKILL.md`; shared methods and templates live in `skills/intel/references/`. Skills are shared by both hosts; only the packaging metadata differs:
+
+| Host | Plugin manifest | Marketplace |
+|---|---|---|
+| ChatGPT / Codex | `plugin.json` | `.agents/plugins/marketplace.json` |
+| Claude | `.claude-plugin/plugin.json` | `.claude-plugin/marketplace.json` |
+
+For a release, raise `version` in both manifests. Validation fails if their name, version, description, or author differ.
 
 Validate and build from the repository root:
 
 ```bash
 python3 scripts/validate.py
 python3 -m unittest discover -s tests -v
-python3 scripts/package.py --output downloads/intel-1.2.0.zip
+python3 scripts/package.py --output downloads/intel-1.3.0.zip
 ```
 
 The package builder uses an explicit file allowlist to exclude private documents, extracted source text, credentials, and repository history. GitHub Actions checks validation, tests, and reproducibility of the downloadable package.

@@ -52,6 +52,20 @@ def validate(root,check_git=True):
             elif (root/path).resolve()!=root:
                 errors.append('Marketplace source must resolve to this repository root.')
     except (ValueError,KeyError,TypeError,AttributeError) as exc: errors.append('Marketplace error: '+str(exc))
+    try:
+        claude=json.loads(contents['.claude-plugin/plugin.json'])
+        for key in ('name','version','description','author'):
+            if claude.get(key)!=manifest.get(key): errors.append('Claude manifest differs from plugin.json: '+key)
+        icon=claude.get('icon','').removeprefix('./')
+        if icon not in ASSETS: errors.append('Claude icon is outside packaging allowlist: '+icon)
+        marketplace=json.loads(contents['.claude-plugin/marketplace.json'])
+        if marketplace.get('name')!='kavins06': errors.append('Claude marketplace name must be kavins06.')
+        if not marketplace['owner'].get('name'): errors.append('Claude marketplace owner is missing.')
+        entries=marketplace['plugins']
+        if len(entries)!=1 or entries[0].get('name')!=claude.get('name') or entries[0].get('source')!='./':
+            errors.append('Claude marketplace must expose exactly one intel plugin at the repository root.')
+        elif 'version' in entries[0]: errors.append('Set the Claude version only in .claude-plugin/plugin.json.')
+    except (ValueError,KeyError,TypeError,AttributeError) as exc: errors.append('Claude packaging error: '+str(exc))
     for name in SKILLS:
         relative=f'skills/{name}/SKILL.md';text=contents[relative]
         parts=text.split('---',2)

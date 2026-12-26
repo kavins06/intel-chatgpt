@@ -1,0 +1,15 @@
+{
+  "name": "kavins06",
+  "description": "Evidence-led research and decision workflows by Kavin Sakthivel.",
+  "owner": {
+    "name": "Kavin Sakthivel"
+  },
+  "plugins": [
+    {
+      "name": "intel",
+      "source": "./",
+      "description": "Ten evidence-led intelligence workflows for research, strategy, diagnosis, foresight, innovation, risk, and decision making.",
+      "category": "productivity"
+    }
+  ]
+}

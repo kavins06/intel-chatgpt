@@ -1,0 +1,21 @@
+{
+  "name": "intel",
+  "displayName": "intel",
+  "version": "1.3.0",
+  "description": "Ten evidence-led intelligence workflows for research, strategy, diagnosis, foresight, innovation, risk, and decision making. Includes reusable methods and optional private source retrieval.",
+  "author": {
+    "name": "Kavin Sakthivel"
+  },
+  "homepage": "https://github.com/kavins06/intel-chatgpt",
+  "repository": "https://github.com/kavins06/intel-chatgpt",
+  "license": "MIT",
+  "icon": "./assets/intel-logo.jpg",
+  "keywords": [
+    "research",
+    "strategy",
+    "competitive-intelligence",
+    "forecasting",
+    "risk",
+    "decision-making"
+  ]
+}
